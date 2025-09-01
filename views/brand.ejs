@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronovault | Our Brands</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --text-color: #333;
+            --bg-color: #f9f9f9;
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --card-bg: #fff;
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary-color: #3498db;
+            --secondary-color: #f1c40f;
+            --text-color: #ecf0f1;
+            --bg-color: #121212;
+            --nav-bg: rgba(30, 30, 30, 0.9);
+            --card-bg: #1e1e1e;
+        }
+
+       
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-login:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-register {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-register:hover {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 1rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            color: var(--secondary-color);
+            transform: rotate(30deg);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Brands Section */
+        .brands-hero {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 5rem 5% 0;
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.1) 0%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        .brands-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .brands-hero h1 span {
+            color: var(--secondary-color);
+        }
+
+        .brands-hero p {
+            max-width: 700px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .brands-container {
+            padding: 5rem 5%;
+            background-color: var(--bg-color);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .section-title span {
+            color: var(--secondary-color);
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .brand-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand-logo {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 1.5rem;
+            filter: grayscale(100%);
+            transition: var(--transition);
+        }
+
+        .brand-card:hover .brand-logo {
+            filter: grayscale(0%);
+        }
+
+        .brand-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .brand-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .brand-link {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .brand-link:hover {
+            color: var(--primary-color);
+            gap: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5%;
+            background-color: var(--card-bg);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .copyright {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--nav-bg);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                transition: var(--transition);
+                backdrop-filter: blur(10px);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .brands-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .brands-hero h1 {
+                font-size: 2rem;
+            }
+
+            .auth-buttons {
+                display: none;
+            }
+
+            .mobile-auth {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <i class="fas fa-clock"></i>
+            <span>Chronovault</span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="/home">Home</a>
+            <a href="/collections">Collections</a>
+            <a href="/brands">Brands</a>
+            <a href="/cart">Cart</a>
+            <a href="/profile">Profile</a>
+        </div>
+        
+        <div class="auth-buttons">
+            
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+        
+        <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Brands Hero Section -->
+    <section class="brands-hero" id="home">
+        <h1>Our <span>Prestigious</span> Brands</h1>
+        <p>Discover the finest watch brands curated by Chronovault. Each brand represents a unique heritage of craftsmanship, innovation, and timeless elegance.</p>
+    </section>
+
+    <!-- Brands Showcase -->
+    <section class="brands-container" id="brands">
+        <h2 class="section-title">Featured <span>Brands</span></h2>
+        
+        <div class="brands-grid">
+            <!-- Titan1 Brand -->
+            <div class="brand-card">
+                <img src="data:image/png;base64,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" alt="Titan1 Logo" class="brand-logo">
+                <h3 class="brand-name">Titan</h3>
+                <p class="brand-description">A symbol of precision and reliability, Titan1 watches combine cutting-edge technology with elegant design for the modern individual.</p>
+                <a href="#" class="brand-link">
+                    Explore Titan1
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Rolex1 Brand -->
+            <div class="brand-card">
+                <img src="data:image/png;base64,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" alt="Rolex1 Logo" class="brand-logo">
+                <h3 class="brand-name">Rolex</h3>
+                <p class="brand-description">Synonymous with luxury and prestige, Rolex1 represents the pinnacle of Swiss watchmaking excellence and timeless sophistication.</p>
+                <a href="#" class="brand-link">
+                    Explore Rolex1
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Sonata1 Brand -->
+            <div class="brand-card">
+                <img src="data:image/png;base64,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" alt="Sonata1 Logo" class="brand-logo">
+                <h3 class="brand-name">Sonata</h3>
+                <p class="brand-description">Innovative and affordable, Sonata1 brings quality timekeeping to everyone without compromising on style or functionality.</p>
+                <a href="#" class="brand-link">
+                    Explore Sonata1
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Omega1 Brand -->
+            <div class="brand-card">
+                <img src="data:image/png;base64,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" alt="Omega1 Logo" class="brand-logo">
+                <h3 class="brand-name">Omega</h3>
+                <p class="brand-description">With a legacy of precision and adventure, Omega1 watches have been the choice of explorers, astronauts, and style icons alike.</p>
+                <a href="#" class="brand-link">
+                    Explore Omega1
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Fastrack1 Brand -->
+            <div class="brand-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfehkRtxbs0kwgQ7zETVwXqyHs09x2iWUJf4wIs9W_XCgDEV74T2voBawms3x9kzyw9Hc&usqp=CAU" alt="Fastrack1 Logo" class="brand-logo">
+                <h3 class="brand-name">Fastrack</h3>
+                <p class="brand-description">Bold, youthful, and dynamic, Fastrack1 watches are designed for those who live life at full speed with unapologetic style.</p>
+                <a href="#" class="brand-link">
+                    Explore Fastrack1
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <a href="#" class="footer-logo">Chronovault</a>
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Brands</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+        <p class="copyright">© 2023 Chronovault. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const icon = themeToggle.querySelector('i');
+
+        // Check for saved theme preference
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme) {
+            body.classList.add(currentTheme);
+            if (currentTheme === 'dark-mode') {
+                icon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'dark-mode');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', '');
+            }
+        });
+
+        // Mobile Navigation
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // GSAP animations for brand cards
+        gsap.registerPlugin(ScrollTrigger);
+        
+        gsap.utils.toArray(".brand-card").forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                opacity: 0,
+                y: 50,
+                duration: 0.8,
+                delay: i * 0.1
+            });
+        });
+    </script>
+</body>
+</html>
